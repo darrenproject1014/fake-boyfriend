@@ -9774,7 +9774,7 @@ try{CH.mamah.e='👩‍👦';PFPM['👩‍👦']=PFPU.mamah;PFPM[CH.dita.e]=PFPU
 .lk.pok .pad{transition:opacity .25s,transform .25s;opacity:0;transform:translateY(16px) scale(.96)}
 .lk.pok{transition:filter .3s,opacity .3s;filter:blur(2px)}
 .pad button{transition:background .25s,transform .12s;-webkit-tap-highlight-color:transparent}
-.pad button.kp{background:#ffffffb3!important;color:#1d1d1f!important;transform:scale(.94);transition:background 0s,transform .06s}
+.pad button.pkp{background:#ffffffb3!important;color:#1d1d1f!important;transform:scale(.94);transition:background 0s,transform .06s}
 .unlk{animation:unlk .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes unlk{from{opacity:0;transform:scale(1.08);filter:blur(6px)}}
 `;document.head.appendChild(st)})();
@@ -9784,7 +9784,7 @@ if(L.classList.contains('gl')){L.insertAdjacentHTML('beforeend',`<div class='pch
 if(V.s==='lock'){L.insertAdjacentHTML('beforeend',`<div class='pchint' style='bottom:112px'><i>🔑</i>Passcode: <b>1014</b></div>`);return}
 if(V.s==='pass'){L.insertAdjacentHTML('beforeend',`<div class='pchint' style='bottom:84px'><i>🔑</i>Petunjuk: <b>1014</b></div>`)}}
 {const _dr12=draw;draw=function(){const r=_dr12.apply(this,arguments);try{if(devNow()!=='mac')pcHint();else{const h=$('.mlog .hint');if(h&&!h.dataset.pc&&!V.mtry){h.dataset.pc=1;h.textContent='Password: 1014'}}}catch(e){}return r}}
-{const _k12=A.key;A.key=function(v,el){if(V.s==='pass'){const b=document.querySelector(`.pad button[data-v='${v}']`);if(b){b.classList.add('kp');setTimeout(()=>b.classList.remove('kp'),140)}try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+{const _k12=A.key;A.key=function(v,el){if(V.s==='pass'){const b=document.querySelector(`.pad button[data-v='${v}']`);if(b){b.classList.add('pkp');setTimeout(()=>b.classList.remove('pkp'),140)}try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
 if(v!=='d'&&V.pin.length===3&&PCODES.includes(V.pin+v)){const r=_k12.apply(this,arguments);const d=$('#dots');if(d)d.classList.add('ok');const L=d&&d.closest('.lk');if(L)L.classList.add('pok');return r}
 if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,arguments);try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}return r}}
 return _k12.apply(this,arguments)}}
