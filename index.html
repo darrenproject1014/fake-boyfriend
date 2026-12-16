@@ -9789,5 +9789,12 @@ if(v!=='d'&&V.pin.length===3&&PCODES.includes(V.pin+v)){const r=_k12.apply(this,
 if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,arguments);try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}return r}}
 return _k12.apply(this,arguments)}}
 {const _en12=A.enter;A.enter=function(){const r=_en12.apply(this,arguments);try{const w=$('#scr>.wall,#scr>.ipH2');if(w){w.classList.add('unlk');setTimeout(()=>w.classList.remove('unlk'),600)}}catch(e){}return r}}
+
+window.BUILD='1797429953';
+
+/* ===== cek update: kalau ada versi baru di server, tawarin refresh ===== */
+(function(){if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;let shown=false;
+const chk=()=>{if(shown)return;fetch(location.pathname.replace(/[^/]*$/,'')+'version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(v=>{v=(v||'').trim();if(!v||!window.BUILD||v===window.BUILD||+v<+window.BUILD)return;shown=true;const b=document.createElement('div');b.id='updb';b.innerHTML=`<b>Versi baru tersedia</b><span>Ketuk buat update game</span>`;b.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100000;background:#1c1c1ef2;color:#fff;border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 14px -apple-system,system-ui;box-shadow:0 10px 30px #0006;cursor:pointer;backdrop-filter:blur(14px)';b.querySelector('span').style.cssText='font-weight:400;font-size:12px;opacity:.75';b.onclick=()=>{const u=location.pathname+'?v='+v+location.hash;location.replace(u)};document.body.appendChild(b)}).catch(()=>{})};
+setTimeout(chk,4000);setInterval(chk,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});window.addEventListener('pageshow',e=>{if(e.persisted)chk()})})();
 ens();applySet();
 </script></body></html>
