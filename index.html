@@ -9526,5 +9526,51 @@ setInterval(()=>{try{crackClean()}catch(e){}},1500);
 /* masuk Season 2: hp darren sembuh dari retakan ending "enough" */
 function s2Heal(){if(S.day>=36){if(S.endc){S.endc=null;save()}clearTimeout(endBroken.t);endBroken.t=0;document.querySelectorAll('#phone .crk2').forEach(e=>e.remove())}}
 {const _dr8=draw;draw=function(){const r=_dr8.apply(this,arguments);try{s2Heal()}catch(e){}return r}}
+/* ===== Maps: pinch / scroll / drag zoom + tombol (+)(−) + perluas peta ===== */
+(function(){const st=document.createElement('style');st.textContent=`
+@media(max-width:500px){body:not([data-dev]) #devwrap{width:100vw;height:100vh;height:100dvh}}
+#mpc{position:relative;overflow:hidden!important}
+#mpc svg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#mpc svg.drg{cursor:grabbing}
+.mzc{position:absolute;right:12px;top:12px;z-index:5;display:flex;flex-direction:column;gap:8px}
+.mzc .gp{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fffffff0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 2px 10px #0003}
+.mzc b{width:40px;height:40px;display:grid;place-items:center;font:500 22px -apple-system,system-ui;color:#1d1d1f;cursor:pointer;user-select:none}
+.mzc .gp b+b{border-top:.5px solid #0002}
+.mzc b:active{background:#0000000f}
+.mzc b.sm{font-size:17px}
+.mzl{position:absolute;left:12px;bottom:12px;z-index:5;background:#fffffff0;border-radius:10px;padding:4px 9px;font:600 11px -apple-system,system-ui;color:#555;box-shadow:0 2px 8px #0002;pointer-events:none}
+.app.mpbig #mpc{position:absolute!important;inset:0!important;top:var(--mt,0px)!important;z-index:40;height:auto!important;margin:0!important;border-radius:0!important;grid-column:auto!important;grid-row:auto!important;border:0!important;background:#e9eee5;display:flex;align-items:center;justify-content:center}
+.app.mpbig #mpc svg{width:100%!important;height:100%!important;max-height:none!important;max-width:none!important}
+.app.mpbig .mzc{top:14px}
+body.mpbigOn #sb,body.mpbigOn #sb *{color:#1d1d1f!important;text-shadow:none!important;fill:#1d1d1f}
+.app.mpbig{background:#f4f4f1!important}
+.app.mpbig #mpc:has(~.mpfloat) .mzl{display:none}
+.app.mpbig .mpfloat{position:absolute!important;left:16px;right:16px;bottom:22px;z-index:45;margin:0!important;max-width:420px;box-shadow:0 8px 30px #0004}
+body[data-dev=ipad] .app.mpbig .mpfloat,body[data-dev=mac] .app.mpbig .mpfloat{left:20px;right:auto;width:380px}
+.app.mpbig .mphide{display:none!important}
+`;document.head.appendChild(st)})();
+V.mz=V.mz||{x:0,y:0,w:600};
+function mzApply(svg){const W0=600,H0=520,z=V.mz;z.w=Math.max(W0/5,Math.min(W0,z.w));const h=z.w*H0/W0;z.x=Math.max(0,Math.min(W0-z.w,z.x));z.y=Math.max(0,Math.min(H0-h,z.y));svg.setAttribute('viewBox',`${z.x.toFixed(1)} ${z.y.toFixed(1)} ${z.w.toFixed(1)} ${h.toFixed(1)}`);
+const s=W0/z.w,ps=Math.pow(s,-.65);svg.querySelectorAll('g.pin').forEach(g=>{if(g.dataset.t0==null)g.dataset.t0=g.getAttribute('transform')||'';const t0=g.dataset.t0;let t;if(/scale\(([\d.]+)\)/.test(t0))t=t0.replace(/scale\(([\d.]+)\)/,(m,a)=>`scale(${(+a*ps).toFixed(3)})`);else t=t0+` scale(${ps.toFixed(3)})`;g.setAttribute('transform',t)});
+const PY={};svg.querySelectorAll('g.pin').forEach(g=>{const m=/translate\(([\d.-]+)[ ,]+([\d.-]+)\)/.exec(g.dataset.t0||'');if(m)(PY[Math.round(+m[1])]=PY[Math.round(+m[1])]||[]).push(+m[2])});svg.querySelectorAll("text[fill='#3a3a3a']").forEach(t=>{if(t.dataset.f0==null){t.dataset.f0=t.getAttribute('font-size')||'16';t.dataset.y0=t.getAttribute('y')||'0';t.dataset.sw0=t.getAttribute('stroke-width')||'0'}const L=PY[Math.round(+t.getAttribute('x'))],y0=+t.dataset.y0;const py=L?L.reduce((q,v)=>Math.abs(v-y0)<Math.abs(q-y0)?v:q,L[0]):null;t.setAttribute('font-size',(+t.dataset.f0*ps).toFixed(2));t.setAttribute('stroke-width',(+t.dataset.sw0*ps).toFixed(2));if(py!=null)t.setAttribute('y',(py+(+t.dataset.y0-py)*ps).toFixed(1))});
+const l=svg.parentNode&&svg.parentNode.querySelector('.mzl');if(l)l.textContent=s>1.02?Math.round(s*100)+'%':'geser · cubit · scroll buat zoom'}
+function mzZoom(svg,f,cx,cy){const W0=600,z=V.mz,nw=Math.max(W0/5,Math.min(W0,z.w/f));if(cx==null){cx=z.x+z.w/2;cy=z.y+z.w*520/600/2}const k=nw/z.w;z.x=cx-(cx-z.x)*k;z.y=cy-(cy-z.y)*k;z.w=nw;mzApply(svg)}
+function mzPt(svg,x,y){const m=svg.getScreenCTM();if(!m)return [0,0];const p=new DOMPoint(x,y).matrixTransform(m.inverse());return [p.x,p.y]}
+function mzInit(){const c=$('#mpc');if(!c)return;const svg=c.querySelector('svg');if(!svg)return;const app=c.closest('.app');
+document.body.classList.toggle('mpbigOn',!!V.mpBig&&devNow()!=='mac');if(app){app.classList.toggle('mpbig',!!V.mpBig);c.style.setProperty('--mt',V.mpBig?(devNow()==='mac'?(getComputedStyle(app).paddingTop||'0px'):((($('#sb')||{}).offsetHeight||0)+'px')):'0px');if(V.mpBig){let n=c.nextElementSibling;while(n){if(n.classList.contains('card2')&&n.querySelector('button,.pbtn')){n.classList.add('mpfloat')}else if(n.tagName==='DIV'&&!n.classList.contains('card2')&&/height:130px/.test(n.getAttribute('style')||''))n.classList.add('mphide');n=n.nextElementSibling}}}
+if(!c.querySelector('.mzc'))c.insertAdjacentHTML('beforeend',`<div class='mzc'><div class='gp'><b data-mz='in'>+</b><b data-mz='out'>−</b></div><div class='gp'><b class='sm' data-mz='rs' title='reset'>⌖</b></div><div class='gp'><b class='sm' data-mz='big' title='perluas'>${V.mpBig?'⤡':'⤢'}</b></div></div><div class='mzl'></div>`);
+mzApply(svg);if(svg.dataset.mz)return;svg.dataset.mz=1;
+c.querySelector('.mzc').addEventListener('click',e=>{const b=e.target.closest('[data-mz]');if(!b)return;e.stopPropagation();const a=b.dataset.mz;if(a==='in')mzZoom(svg,1.5);else if(a==='out')mzZoom(svg,1/1.5);else if(a==='rs'){V.mz={x:0,y:0,w:600};mzApply(svg)}else if(a==='big'){V.mpBig=!V.mpBig;draw()}});
+svg.addEventListener('wheel',e=>{const s=600/V.mz.w;if(e.ctrlKey||e.metaKey){e.preventDefault();const [x,y]=mzPt(svg,e.clientX,e.clientY);mzZoom(svg,Math.exp(-e.deltaY*.012),x,y);return}
+if(s<=1.02&&devNow()==='phone'&&!V.mpBig)return;e.preventDefault();if(Math.abs(e.deltaY)>40&&!e.deltaX&&e.deltaMode===0&&devNow()!=='mac'){const [x,y]=mzPt(svg,e.clientX,e.clientY);mzZoom(svg,Math.exp(-e.deltaY*.0025),x,y);return}const m=svg.getScreenCTM();const u=m?1/m.a:1;V.mz.x+=e.deltaX*u;V.mz.y+=e.deltaY*u;mzApply(svg)},{passive:false});
+const P=new Map();let st=null,moved=false;
+svg.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(P.size===1)st={x:e.clientX,y:e.clientY,z:{...V.mz}};else if(P.size===2){const [a,b]=[...P.values()];st={d:Math.hypot(a.x-b.x,a.y-b.y),z:{...V.mz},c:mzPt(svg,(a.x+b.x)/2,(a.y+b.y)/2)};moved=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}}});
+svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(P.size>=2&&st.d){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);V.mz={...st.z};mzZoom(svg,d/st.d,st.c[0],st.c[1]);return}
+const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!moved&&Math.hypot(dx,dy)>6){moved=true;svg.classList.add('drg');try{svg.setPointerCapture(e.pointerId)}catch(x){}}if(moved&&st.z){const m=svg.getScreenCTM(),u=m?1/m.a:1;V.mz.x=st.z.x-dx*u;V.mz.y=st.z.y-dy*u;V.mz.w=st.z.w;mzApply(svg)}});
+const up=e=>{P.delete(e.pointerId);svg.classList.remove('drg');if(P.size===1){const [a]=[...P.values()];st={x:a.x,y:a.y,z:{...V.mz}}}else if(!P.size){if(moved){const k=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',k,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',k,{capture:true}),60)}st=null}};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('dblclick',e=>{if(e.target.closest('g.pin'))return;const [x,y]=mzPt(svg,e.clientX,e.clientY);mzZoom(svg,1.8,x,y)});}
+{const _dr9=draw;draw=function(){const r=_dr9.apply(this,arguments);try{if(V.s==='app'&&V.app==='mp')mzInit();else{V.mpBig=false;document.body.classList.remove('mpbigOn')}}catch(e){}return r}}
 ens();applySet();
 </script></body></html>
