@@ -9463,5 +9463,49 @@ const inp=$('#s2c',w);inp.addEventListener('keydown',e=>{e.stopPropagation();if(
 setInterval(()=>{try{if(S.day>=36&&s2Lock()&&!$('#devpk'))s2Wall(0)}catch(e){}},1000);
 {const _gs=A.gosleep;A.gosleep=function(){if(S.day>=35&&(S.s1||S.fin)&&s2Lock()){s2Wall(1);return}return _gs.apply(this,arguments)}}
 {const _nh=nowHint;nowHint=function(){const r=_nh.apply(this,arguments);if(S.day===35&&r&&r[1]==='gosleep')return [s2Lock()?'🔒 Lanjut ke Season 2 · kebuka 13.30':'🌙 Lanjut ke Season 2','gosleep'];return r}}
+/* ===== latar hacker, widget jam baru, widget layar penuh (iPad & Mac) ===== */
+(function(){const st=document.createElement('style');st.textContent=`
+body,body[data-dev=mac],body[data-dev=ipad]{background:radial-gradient(ellipse at 50% 45%,#0b2e17 0%,#04140a 48%,#010503 100%)!important;background-color:#010503!important}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#30d15809 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#30d15809 1px,transparent 1px) 0 0/44px 44px,repeating-linear-gradient(#0000 0 2px,#00000030 2px 3px)}
+body:not([data-dev]) #phone{box-shadow:0 0 0 2px #2a2a2e,0 0 70px #30d15822,0 30px 80px #000!important}
+body[data-dev=ipad] #phone{box-shadow:0 0 0 2px #3a3a3e,0 0 90px #30d1581f,0 40px 90px #000a!important}
+body[data-dev=mac] #phone{box-shadow:0 0 0 1.5px #55555c,0 0 90px #30d1581a!important}
+.iw.clk{background:#121214!important;padding:0!important;display:block!important;box-shadow:0 4px 18px #0005!important}
+.iw.clk svg{position:absolute;inset:0;width:100%;height:100%}
+.iw.fsw{background:#0b1a10!important;color:#30d158!important;display:flex!important;flex-direction:column;justify-content:space-between;padding:16px!important;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;box-shadow:inset 0 0 0 1px #30d15840,0 4px 18px #0005!important}
+.iw.fsw .ic2{width:42px;height:42px;border-radius:12px;background:#30d1581c;display:grid;place-items:center;font-size:22px;border:1px solid #30d15855}
+.iw.fsw b{font:700 15px -apple-system,system-ui;color:#e8ffe8;display:block}
+.iw.fsw small{font-size:10.5px;opacity:.7;letter-spacing:.04em}
+.iw.fsw:active{transform:scale(.96)}
+.mFs{position:relative;width:150px;flex:none;height:150px;border-radius:22px;z-index:2;cursor:pointer;background:#0b1a10cc;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);color:#30d158;font-family:ui-monospace,Menlo,monospace;display:flex;flex-direction:column;justify-content:space-between;padding:16px;box-sizing:border-box;box-shadow:inset 0 0 0 1px #30d15840,0 8px 24px #0005;transition:transform .15s}
+.mFs:hover{transform:scale(1.03)}.mFs:active{transform:scale(.96)}
+.mFs .ic2{width:42px;height:42px;border-radius:12px;background:#30d1581c;display:grid;place-items:center;font-size:22px;border:1px solid #30d15855}
+.mFs b{font:700 15px -apple-system,system-ui;color:#e8ffe8;display:block}.mFs small{font-size:10.5px;opacity:.7}
+body.fsd{background:#000!important}body.fsd::after{display:none}
+body.fsd #devwrap{zoom:1!important}
+body.fsd #phone{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.fsd #di,body.fsd #macbase,body.fsd #hb{display:none!important}
+`;document.head.appendChild(st)})();
+function clkSVG(){const d=new Date(),h=d.getHours()%12,m=d.getMinutes(),ha=(h+m/60)*30,ma=m*6;let t='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,big=i%5===0,r1=big?39:41.5,r2=44;t+=`<line x1='${50+r1*Math.sin(a)}' y1='${50-r1*Math.cos(a)}' x2='${50+r2*Math.sin(a)}' y2='${50-r2*Math.cos(a)}' stroke='${big?'#1d1d1f':'#b8b8bd'}' stroke-width='${big?1.6:.6}' stroke-linecap='round'/>`}
+let n='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;n+=`<text x='${50+32*Math.sin(a)}' y='${50-32*Math.cos(a)+3.6}' text-anchor='middle' font-size='10' font-weight='600' fill='#1d1d1f' font-family='-apple-system,system-ui'>${i}</text>`}
+return `<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='#fafafa'/>${t}${n}<text x='50' y='66' text-anchor='middle' font-size='6' font-weight='700' fill='#8e8e93' font-family='-apple-system,system-ui' letter-spacing='.5'>BDG</text><g transform='rotate(${ha} 50 50)'><line x1='50' y1='52' x2='50' y2='29' stroke='#1d1d1f' stroke-width='3.4' stroke-linecap='round'/></g><g transform='rotate(${ma} 50 50)'><line x1='50' y1='53' x2='50' y2='15' stroke='#1d1d1f' stroke-width='2.4' stroke-linecap='round'/></g><g transform='rotate(${(d.getSeconds()||0)*6} 50 50)'><line x1='50' y1='58' x2='50' y2='12' stroke='#ff9500' stroke-width='.9' stroke-linecap='round'/></g><circle cx='50' cy='50' r='2.6' fill='#ff9500' stroke='#1d1d1f' stroke-width='.8'/><circle cx='50' cy='50' r='.9' fill='#fff'/></svg>`}
+{const _ipw=ipWid;ipWid=function(w){const r=_ipw.apply(this,arguments);r.clk=`<div class='iw s clk' data-a='open' data-v='ck'>${clkSVG()}</div>`;return r}}
+const fsOn=()=>document.body.classList.contains('fsd');
+function fsWHTML(cls){const on=fsOn();return `<div class='${cls}' data-a='devfs'><div class='ic2'>${on?'🗗':'⛶'}</div><div><b>${on?'Keluar layar penuh':'Layar penuh'}</b><small>${on?'tampilkan bingkai':'tanpa bingkai'}</small></div></div>`}
+A.devfs=function(){const on=!fsOn();document.body.classList.toggle('fsd',on);try{if(on){const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)}else if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}setTimeout(()=>{try{devFit();draw()}catch(e){}},120)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsOn()){document.body.classList.remove('fsd');setTimeout(()=>{try{devFit();draw()}catch(e){}},120)}});
+{const _iph=ipHome;ipHome=function(){const r=_iph.apply(this,arguments);try{const g=document.querySelector('#pgs section .igr');if(g&&!g.querySelector('.fsw')){const c=g.querySelector('.iw.clk'),ph=c&&c.nextElementSibling;const t=document.createElement('div');t.innerHTML=fsWHTML('iw s fsw');(ph&&ph.classList.contains('iw')?ph:c||g.lastElementChild).after(t.firstElementChild)}}catch(e){}return r}}
+{const _mlx=macLayers;macLayers=function(){const r=_mlx.apply(this,arguments);try{const D=r&&r.D;const dk=D&&D.querySelector('.mWid');if(dk){const h=fsWHTML('mFs');const o=dk.querySelector('.mFs');if(!o||o.dataset.on!==String(fsOn())){if(o)o.remove();dk.insertAdjacentHTML('beforeend',h);dk.querySelector('.mFs').dataset.on=String(fsOn())}}}catch(e){}return r}}
+setInterval(()=>{try{const c=document.querySelector('.iw.clk');if(c)c.innerHTML=clkSVG()}catch(e){}},1000);
+/* iPad: ukuran ikut rasio layar (tegak/miring) biar penuh, + grid tegak rapi */
+{const _df=devFit;devFit=function(){_df.apply(this,arguments);try{if(devNow()!=='ipad')return;const P=$('#phone'),w=$('#devwrap');const iw=innerWidth,ih=innerHeight,port=ih>iw*1.1;let W,H;if(port){W=820;H=Math.round((ih-10)/(iw-10)*(W+40)-40);H=Math.max(1000,Math.min(1500,H))}else{W=1180;H=Math.round((ih-10)/(iw-10)*(W+40)-40);H=Math.max(700,Math.min(950,H))}
+P.style.setProperty('--W',W+'px');P.style.setProperty('--H',H+'px');w.style.setProperty('--W',W+'px');w.style.zoom=Math.min(1,(iw-10)/(W+40),(ih-10)/(H+40)).toFixed(4)}catch(e){}}}
+(function(){const st=document.createElement('style');st.textContent=`
+body[data-dev=ipad] #phone[style*='--W: 820px'] .ipH2 .ipP>section{padding:40px 56px 10px}
+body[data-dev=ipad] #phone[style*='--W: 820px'] .ipH2 .igr{grid-template-rows:none!important;grid-auto-rows:auto;align-content:start;row-gap:30px;max-height:none;height:auto}
+body[data-dev=ipad] #phone[style*='--W: 820px'] .ipH2 .igr .ic{min-height:96px}
+body[data-dev=ipad] #phone[style*='--W: 820px'] .ipH2 .iw.m{width:100%;max-width:330px}
+`;document.head.appendChild(st)})();
+try{devFit()}catch(e){}
 ens();applySet();
 </script></body></html>
