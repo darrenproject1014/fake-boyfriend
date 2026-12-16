@@ -2388,7 +2388,7 @@ const i=$('#hk-i',el);i.focus();i.oninput=()=>{const v=i.value,tg=L[idx],c=$('#h
 const next=()=>{idx++;try{tone(880,0,.06,.05)}catch(e){}if(idx>=L.length){clearInterval(tm);if(!GLX.err)setTimeout(()=>badge('hacker'),1800);el.innerHTML=`<div class='gl-scan'></div><div class='hk-done'>&gt; ACCESS RESTORED<br>&gt; welcome back, darren.</div>`;try{sfx('done')}catch(e){}setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();GLX.busy=0},400)},1600);return}render()};
 const tick=()=>{const left=60-Math.floor((Date.now()-t0)/1000),b=$('#hk-b',el),t=$('#hk-t',el);if(t)t.textContent=left+'s';if(b)b.style.width=Math.max(0,left/60*100)+'%';if(left<=0){GLX.err++;glxSnd(4);start();render('ACCESS DENIED. waktu habis, coba lagi.')}};
 start()}
-function glxLoop(){clearTimeout(GLX.t);GLX.t=setTimeout(()=>{if(glxOK()){const sk=!!S.skip;if(Math.random()<(sk?1:.35)){const hack=Math.random()<(sk?1:.10);glitchNow(hack?()=>setTimeout(()=>{if(['home','app'].includes(V.s))hackNow()},300):null)}}glxLoop()},(240+Math.random()*180)*1000)}
+function glxLoop(){clearTimeout(GLX.t);GLX.t=setTimeout(()=>{if(glxOK()){const sk=!!S.skip;if(Math.random()<.35){const hack=Math.random()<(sk?.01:.10);glitchNow(hack?()=>setTimeout(()=>{if(['home','app'].includes(V.s))hackNow()},300):null)}}glxLoop()},(240+Math.random()*180)*1000)}
 glxLoop();window.glitchNow=glitchNow;window.hackNow=hackNow;
 document.head.insertAdjacentHTML('beforeend',`<style>
 .gx{position:absolute;inset:0;z-index:998;pointer-events:none;background:#0006;mix-blend-mode:normal;overflow:hidden;display:grid;place-items:center;animation:gxIn .12s steps(2)}.gx.out{animation:gxOut .35s steps(3) forwards}
@@ -9790,7 +9790,7 @@ if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,argume
 return _k12.apply(this,arguments)}}
 {const _en12=A.enter;A.enter=function(){const r=_en12.apply(this,arguments);try{const w=$('#scr>.wall,#scr>.ipH2');if(w){w.classList.add('unlk');setTimeout(()=>w.classList.remove('unlk'),600)}}catch(e){}return r}}
 
-window.BUILD='1797429953';
+window.BUILD='1797438376';
 
 /* ===== cek update: kalau ada versi baru di server, tawarin refresh ===== */
 (function(){if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;let shown=false;
