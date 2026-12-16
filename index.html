@@ -9413,6 +9413,7 @@ const s2Key=()=>{try{return localStorage.getItem('fb_s2key')==='1'}catch(e){retu
 const s2Lock=()=>_D.now()<S2T&&!s2Key();
 function s2Unlock(){try{localStorage.setItem('fb_s2key','1')}catch(e){}window._s2k=1;const w=$('#s2wall');if(w)w.remove()}
 (function(){const st=document.createElement('style');st.textContent=`
+body[data-dev=ipad] .ipH2 .igr .ic .bg{top:calc(50% - 54px);right:calc(50% - 46px);text-shadow:none;line-height:18px}
 #s2wall{position:fixed;inset:0;z-index:99999;background:#020a04;color:#30d158;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;align-items:center;justify-content:center;padding:28px;overflow:auto;animation:s2in .35s}
 @keyframes s2in{from{opacity:0;filter:blur(6px)}}
 #s2wall canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
