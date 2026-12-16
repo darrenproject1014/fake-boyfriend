@@ -9407,5 +9407,32 @@ function chatMono(L){if(!Array.isArray(L))return 0;let nxt=null,ch=0;for(let k=L
 {const _rm7=renderMsgs;renderMsgs=function(){try{if(V.chat&&chatMono(S.chats[V.chat]))save()}catch(e){}return _rm7.apply(this,arguments)}}
 /* avatar figuran jangan pinjam foto tokoh utama */
 try{if(SPKM.MC)SPKM.MC=['🎙️',SPKM.MC[1]];if(SPKM['Anggota Tim'])SPKM['Anggota Tim']=['🎼',SPKM['Anggota Tim'][1]];Object.keys(SPKM).forEach(n=>{const e=SPKM[n][0],u=PFPM[e];if(u&&!(PFPU[n.toLowerCase()]===u||(n==='Nathaniel'&&u===PFPU.nathaiel)))SPKM[n]=['🙂',SPKM[n][1]]})}catch(e){}
+/* ===== Season 2 dikunci sampai 16 Des 2026 13.30 WIB (kecuali kode 3636) ===== */
+const S2T=_D.UTC(2026,11,16,6,30);
+const s2Key=()=>{try{return localStorage.getItem('fb_s2key')==='1'}catch(e){return !!window._s2k}};
+const s2Lock=()=>_D.now()<S2T&&!s2Key();
+function s2Unlock(){try{localStorage.setItem('fb_s2key','1')}catch(e){}window._s2k=1;const w=$('#s2wall');if(w)w.remove()}
+(function(){const st=document.createElement('style');st.textContent=`
+#s2wall{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 30%,#1c1530,#07060b 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:30px;animation:s2in .5s}
+@keyframes s2in{from{opacity:0}}
+#s2wall .ey{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.35em;color:#b9a7ff;opacity:.85}
+#s2wall h1{font-size:clamp(30px,6vw,54px);margin:0;font-weight:800;letter-spacing:-.02em}
+#s2wall p{margin:0;opacity:.7;max-width:420px;line-height:1.5}
+#s2wall .s2cd{font:700 clamp(34px,8vw,64px) ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:8px 0;text-shadow:0 0 30px #8b6cff88}
+#s2wall .kc{display:flex;gap:8px;margin-top:18px;opacity:.75}
+#s2wall input{width:120px;background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;color:#fff;padding:10px 12px;font:16px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.3em;outline:none}
+#s2wall button{background:#ffffff1f;border:1px solid #ffffff30;color:#fff;border-radius:12px;padding:10px 14px;font:600 14px -apple-system,system-ui;cursor:pointer}
+#s2wall .bk{margin-top:6px;background:none;border:0;opacity:.6;font-weight:500}
+#s2wall.sh .kc{animation:gxShake .12s steps(2) 3}`;document.head.appendChild(st)})();
+function s2Wall(canBack){if(!s2Lock()){const w=$('#s2wall');if(w)w.remove();return false}if($('#s2wall'))return true;const w=document.createElement('div');w.id='s2wall';
+w.innerHTML=`<div class='ey'>FAKE BOYFRIEND · SEASON 2</div><h1>Segera hadir 🤍</h1><p>Season 2 baru bisa dibuka hari ini, <b>16 Desember · 13.30 WIB</b>.</p><div class='s2cd'>--:--:--</div><p style='font-size:13px'>sabar ya, Darren sama Sean lagi siap-siap.</p><div class='kc'><input id='s2c' inputmode='numeric' maxlength='4' placeholder='kode' autocomplete='off'><button data-s2='go'>buka</button></div>${canBack?`<button class='bk' data-s2='back'>‹ kembali</button>`:''}`;
+document.body.appendChild(w);const cd=$('.s2cd',w);const tk=()=>{if(!w.isConnected)return clearInterval(iv);const ms=S2T-_D.now();if(ms<=0||!s2Lock()){clearInterval(iv);w.remove();try{toast('🎉 Season 2 udah kebuka!');draw()}catch(e){}return}const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;cd.textContent=[h,m,x].map(v=>String(v).padStart(2,'0')).join(':')};const iv=setInterval(tk,500);tk();
+const tryC=()=>{const i=$('#s2c',w);if(i.value==='3636'){s2Unlock();try{toast('🔓 Akses Season 2 dibuka');draw()}catch(e){}}else{w.classList.remove('sh');void w.offsetWidth;w.classList.add('sh');i.value=''}};
+w.addEventListener('click',e=>{const b=e.target.closest('[data-s2]');if(!b)return;if(b.dataset.s2==='go')tryC();else{w.remove()}});
+$('#s2c',w).addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')tryC()});return true}
+{const _cp=chPick;chPick=function(b){if(b===4)s2Unlock();return _cp.apply(this,arguments)}}
+{const _jc=jumpCh;jumpCh=function(n){if(n>=36&&s2Lock()){s2Wall(1);return}return _jc.apply(this,arguments)}}
+{const _nd=nextDay;nextDay=function(){if(S.day>=35&&s2Lock()&&!V.sp){try{if(tasksDone()){s2Wall(1);return}}catch(e){}}return _nd.apply(this,arguments)}}
+setInterval(()=>{try{if(S.day>=36&&s2Lock()&&!$('#devpk'))s2Wall(0)}catch(e){}},1000);
 ens();applySet();
 </script></body></html>
