@@ -9413,23 +9413,49 @@ const s2Key=()=>{try{return localStorage.getItem('fb_s2key')==='1'}catch(e){retu
 const s2Lock=()=>_D.now()<S2T&&!s2Key();
 function s2Unlock(){try{localStorage.setItem('fb_s2key','1')}catch(e){}window._s2k=1;const w=$('#s2wall');if(w)w.remove()}
 (function(){const st=document.createElement('style');st.textContent=`
-#s2wall{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 30%,#1c1530,#07060b 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:30px;animation:s2in .5s}
-@keyframes s2in{from{opacity:0}}
-#s2wall .ey{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.35em;color:#b9a7ff;opacity:.85}
-#s2wall h1{font-size:clamp(30px,6vw,54px);margin:0;font-weight:800;letter-spacing:-.02em}
-#s2wall p{margin:0;opacity:.7;max-width:420px;line-height:1.5}
-#s2wall .s2cd{font:700 clamp(34px,8vw,64px) ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:8px 0;text-shadow:0 0 30px #8b6cff88}
-#s2wall .kc{display:flex;gap:8px;margin-top:18px;opacity:.75}
-#s2wall input{width:120px;background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;color:#fff;padding:10px 12px;font:16px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.3em;outline:none}
-#s2wall button{background:#ffffff1f;border:1px solid #ffffff30;color:#fff;border-radius:12px;padding:10px 14px;font:600 14px -apple-system,system-ui;cursor:pointer}
-#s2wall .bk{margin-top:6px;background:none;border:0;opacity:.6;font-weight:500}
-#s2wall.sh .kc{animation:gxShake .12s steps(2) 3}`;document.head.appendChild(st)})();
+#s2wall{position:fixed;inset:0;z-index:99999;background:#020a04;color:#30d158;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;align-items:center;justify-content:center;padding:28px;overflow:auto;animation:s2in .35s}
+@keyframes s2in{from{opacity:0;filter:blur(6px)}}
+#s2wall canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+#s2wall .scl{position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#ffffff07 2px 3px);pointer-events:none}
+#s2wall .scl::after{content:'';position:absolute;left:0;right:0;height:120px;background:linear-gradient(#0000,#30d15812,#0000);animation:glRoll 4s linear infinite}
+#s2wall .bx{position:relative;width:min(640px,100%);border:1px solid #30d15855;border-radius:10px;background:#03120799;box-shadow:0 0 0 1px #000,0 0 60px #30d15814;overflow:hidden}
+#s2wall .s2tb{background:#03140a;display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid #30d15833;font-size:12px;color:#30d158aa}
+#s2wall .s2tb i{width:10px;height:10px;border-radius:50%;background:#30d15833;border:1px solid #30d15866}
+#s2wall .s2tb span{margin-left:8px}
+#s2wall .in{padding:18px 20px 20px}
+#s2wall .lg div{font-size:13px;line-height:1.75;white-space:pre-wrap;opacity:.85}
+#s2wall .lg .r{color:#ff453a}#s2wall .lg .w{color:#e8ffe8}#s2wall .lg .c{color:#64d2ff}
+#s2wall h1{margin:16px 0 4px;font-size:clamp(22px,4.6vw,34px);color:#e8ffe8;letter-spacing:.02em;text-shadow:0 0 18px #30d15866}
+#s2wall h1 b{color:#30d158;animation:s2bl 1s steps(1) infinite}@keyframes s2bl{50%{opacity:0}}
+#s2wall .sub{font-size:12px;opacity:.6}
+#s2wall .s2cd{margin:18px 0 6px;font-size:clamp(38px,9vw,66px);font-weight:700;letter-spacing:.08em;color:#30d158;text-shadow:0 0 24px #30d158aa}
+#s2wall .bar{height:5px;border-radius:3px;background:#30d15822;overflow:hidden}#s2wall .bar i{display:block;height:100%;background:#30d158;box-shadow:0 0 12px #30d158;transition:width .5s linear}
+#s2wall .kc{display:flex;align-items:center;gap:8px;margin-top:20px;border:1px solid #30d15855;border-radius:8px;padding:9px 12px}
+#s2wall .kc label{opacity:.7;font-size:13px;white-space:nowrap}
+#s2wall input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e8ffe8;font:15px ui-monospace,Menlo,monospace;letter-spacing:.35em}
+#s2wall input::placeholder{color:#30d15855;letter-spacing:.1em}
+#s2wall button{background:#30d15818;border:1px solid #30d15866;color:#30d158;border-radius:6px;padding:6px 12px;font:600 12px ui-monospace,Menlo,monospace;cursor:pointer}
+#s2wall button:hover{background:#30d158;color:#020a04}
+#s2wall .bk{margin-top:14px;background:none;border:0;padding:0;opacity:.55;font-weight:400}
+#s2wall .bk:hover{background:none;color:#e8ffe8}
+#s2wall .msg{min-height:18px;margin-top:8px;font-size:12px}
+#s2wall.sh .bx{animation:gxShake .12s steps(2) 3}
+@media(max-width:520px){#s2wall .kc label{display:none}#s2wall .s2tb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+#s2wall{background:radial-gradient(circle at 50% 40%,#062010,#020a04 70%)}
+#s2wall.ok .bx{border-color:#30d158;box-shadow:0 0 80px #30d15866}`;document.head.appendChild(st)})();
 function s2Wall(canBack){if(!s2Lock()){const w=$('#s2wall');if(w)w.remove();return false}if($('#s2wall'))return true;const w=document.createElement('div');w.id='s2wall';
-w.innerHTML=`<div class='ey'>FAKE BOYFRIEND · SEASON 2</div><h1>Segera hadir 🤍</h1><p>Season 2 baru bisa dibuka hari ini, <b>16 Desember · 13.30 WIB</b>.</p><div class='s2cd'>--:--:--</div><p style='font-size:13px'>sabar ya, Darren sama Sean lagi siap-siap.</p><div class='kc'><input id='s2c' inputmode='numeric' maxlength='4' placeholder='kode' autocomplete='off'><button data-s2='go'>buka</button></div>${canBack?`<button class='bk' data-s2='back'>‹ kembali</button>`:''}`;
-document.body.appendChild(w);const cd=$('.s2cd',w);const tk=()=>{if(!w.isConnected)return clearInterval(iv);const ms=S2T-_D.now();if(ms<=0||!s2Lock()){clearInterval(iv);w.remove();try{toast('🎉 Season 2 udah kebuka!');draw()}catch(e){}return}const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;cd.textContent=[h,m,x].map(v=>String(v).padStart(2,'0')).join(':')};const iv=setInterval(tk,500);tk();
-const tryC=()=>{const i=$('#s2c',w);if(i.value==='3636'){s2Unlock();try{toast('🔓 Akses Season 2 dibuka');draw()}catch(e){}}else{w.classList.remove('sh');void w.offsetWidth;w.classList.add('sh');i.value=''}};
-w.addEventListener('click',e=>{const b=e.target.closest('[data-s2]');if(!b)return;if(b.dataset.s2==='go')tryC();else{w.remove()}});
-$('#s2c',w).addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')tryC()});return true}
+const hn={ipad:'darren-ipad',mac:'darren-macbook'}[S.set&&S.set.dev]||'darren-iphone';
+w.innerHTML=`<div class='scl'></div><div class='bx'><div class='s2tb'><i></i><i></i><i></i><span>root@${hn}: ~/fake-boyfriend/season2</span></div><div class='in'><div class='lg'></div><h1>&gt; ACCESS LOCKED<b>_</b></h1><div class='sub'>// season 2 dikunci sampai 16.12.2026 · 13:30 WIB</div><div class='s2cd'>--:--:--</div><div class='bar'><i></i></div><div class='kc'><label>root@${hn}:~$ unlock</label><input id='s2c' inputmode='numeric' maxlength='4' placeholder='____' autocomplete='off'><button data-s2='go'>[enter]</button></div><div class='msg'></div>${canBack?`<button class='bk' data-s2='back'>&lt; exit · balik ke season 1</button>`:''}</div></div>`;
+document.body.appendChild(w);let stop=()=>{};
+const lg=$('.lg',w),L=[['','> connecting to season2.fakeboyfriend ...'],['c','> handshake ........... OK'],['r','> ERROR 423: chapter 36+ masih terenkripsi'],['','> decrypt dijadwalkan otomatis.'],['w','> tunggu countdown selesai, atau masukin kode akses.']];let li=0;
+const typ=()=>{if(li>=L.length||!w.isConnected)return;const [c,t]=L[li++];const d=document.createElement('div');if(c)d.className=c;lg.appendChild(d);let j=0;const f=()=>{d.textContent=t.slice(0,j+=2);if(j<t.length)setTimeout(f,14);else setTimeout(typ,140)};f();try{tone(1400,0,.02,.012,'square')}catch(e){}};typ();
+const cd=$('.s2cd',w),br=$('.bar i',w),T0=_D.now(),span=Math.max(1,S2T-T0);
+const tk=()=>{if(!w.isConnected){stop();return clearInterval(iv)}const ms=S2T-_D.now();if(ms<=0||!s2Lock()){clearInterval(iv);done('> countdown selesai. season 2 terbuka.');return}const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;cd.textContent=[h,m,x].map(v=>String(v).padStart(2,'0')).join(':');br.style.width=Math.min(100,(1-ms/span)*100)+'%'};const iv=setInterval(tk,500);tk();
+const msg=t=>{const m=$('.msg',w);m.innerHTML=t};
+const done=t=>{w.classList.add('ok');msg(`<span style='color:#e8ffe8'>${t}</span><br>&gt; welcome back, darren.`);try{glitchBurst(220);sfx('done')}catch(e){}setTimeout(()=>{w.style.transition='opacity .4s';w.style.opacity=0;setTimeout(()=>{stop();w.remove();try{toast('🎉 Season 2 udah kebuka!');draw()}catch(e){}},400)},1300)};
+const tryC=()=>{const i=$('#s2c',w);if(i.value==='3636'){try{localStorage.setItem('fb_s2key','1')}catch(e){}window._s2k=1;clearInterval(iv);done('> ACCESS GRANTED · kode diterima.')}else{w.classList.remove('sh');void w.offsetWidth;w.classList.add('sh');msg(`<span style='color:#ff453a'>&gt; ACCESS DENIED · kode salah.</span>`);try{tone(120,0,.15,.06)}catch(e){}i.value=''}};
+w.addEventListener('click',e=>{const b=e.target.closest('[data-s2]');if(!b){const i=$('#s2c',w);if(i)i.focus();return}if(b.dataset.s2==='go')tryC();else{stop();w.remove()}});
+const inp=$('#s2c',w);inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')tryC()});setTimeout(()=>{try{inp.focus()}catch(e){}},400);return true}
 {const _cp=chPick;chPick=function(b){if(b===4)s2Unlock();return _cp.apply(this,arguments)}}
 {const _jc=jumpCh;jumpCh=function(n){if(n>=36&&s2Lock()){s2Wall(1);return}return _jc.apply(this,arguments)}}
 {const _nd=nextDay;nextDay=function(){if(S.day>=35&&s2Lock()&&!V.sp){try{if(tasksDone()){s2Wall(1);return}}catch(e){}}return _nd.apply(this,arguments)}}
