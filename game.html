@@ -9790,11 +9790,24 @@ if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,argume
 return _k12.apply(this,arguments)}}
 {const _en12=A.enter;A.enter=function(){const r=_en12.apply(this,arguments);try{const w=$('#scr>.wall,#scr>.ipH2');if(w){w.classList.add('unlk');setTimeout(()=>w.classList.remove('unlk'),600)}}catch(e){}return r}}
 
-window.BUILD='1797438376';
+window.BUILD='1797494563';
 
 /* ===== cek update: kalau ada versi baru di server, tawarin refresh ===== */
 (function(){if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;let shown=false;
 const chk=()=>{if(shown)return;fetch(location.pathname.replace(/[^/]*$/,'')+'version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(v=>{v=(v||'').trim();if(!v||!window.BUILD||v===window.BUILD||+v<+window.BUILD)return;shown=true;const b=document.createElement('div');b.id='updb';b.innerHTML=`<b>Versi baru tersedia</b><span>Ketuk buat update game</span>`;b.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100000;background:#1c1c1ef2;color:#fff;border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 14px -apple-system,system-ui;box-shadow:0 10px 30px #0006;cursor:pointer;backdrop-filter:blur(14px)';b.querySelector('span').style.cssText='font-weight:400;font-size:12px;opacity:.75';b.onclick=()=>{const u=location.pathname+'?v='+v+location.hash;location.replace(u)};document.body.appendChild(b)}).catch(()=>{})};
 setTimeout(chk,4000);setInterval(chk,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});window.addEventListener('pageshow',e=>{if(e.persisted)chk()})})();
+
+/* ===== Firebase hemat kuota: push jarang, tahan error "penuh", login nggak ngeblok ===== */
+try{Object.assign(AUERR,{'auth/quota-exceeded':'Server login lagi penuh. Main tanpa akun dulu ya, progres tetap kesimpan di HP ini.','auth/too-many-requests':'Server login lagi penuh. Main tanpa akun dulu ya, progres tetap kesimpan di HP ini.','auth/internal-error':'Server login lagi bermasalah. Main tanpa akun dulu ya.','auth/network-request-failed':'Koneksi ke server login gagal. Main tanpa akun dulu ya.'})}catch(e){}
+const CL={last:0,day:0,sig:'',pend:null,warned:0};
+function clSig(){try{const c=Object.assign({},S);delete c.img;delete c._ts;delete c._uid;return JSON.stringify(c)}catch(e){return ''}}
+function clQuota(e){const c=(e&&(e.code||e.message))||'';if(/resource-exhausted|quota/i.test(c)){FB.quota=1;if(!CL.warned){CL.warned=1;try{toast('☁️ Server lagi penuh, progres disimpan di HP dulu')}catch(x){}}return true}return false}
+fbPush=function(now){if(!FB.ok||!FB.user||FB.quota)return;const due=CL.last+180000-Date.now(),chg=S.day!==CL.day;clearTimeout(CL.pend);
+const go=async()=>{const m=FB.m,u=FB.user;if(!u||FB.quota)return;const sig=clSig();if(sig===CL.sig)return;try{const c=Object.assign({},S);delete c.img;await m.setDoc(m.doc(FB.db,'players',u.uid),{save:JSON.stringify(c),day:S.day,name:u.displayName||u.email||'',ts:S._ts||Date.now()});CL.sig=sig;CL.last=Date.now();CL.day=S.day}catch(e){if(!clQuota(e))console.warn('cloud save',e)}};
+if(now||chg||due<=0){CL.pend=setTimeout(go,now?50:1500)}else CL.pend=setTimeout(go,due)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&FB.user&&!FB.quota&&clSig()!==CL.sig){CL.last=0;fbPush(1)}});
+{const _fp=fbPull;fbPull=async function(){try{return await _fp.apply(this,arguments)}catch(e){clQuota(e)}}}
+/* kalau login gagal karena server penuh: otomatis lanjut main tanpa akun */
+new MutationObserver(()=>{const m=document.querySelector('.au #au-m');if(m&&!m.dataset.w&&/penuh|bermasalah|Koneksi ke server/.test(m.textContent)){m.dataset.w=1;setTimeout(()=>{const g=document.querySelector('.au [data-u=guest]');if(g)g.click()},2200)}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 ens();applySet();
 </script></body></html>
