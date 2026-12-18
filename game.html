@@ -9403,7 +9403,7 @@ if(y<.025)b.classList.add('fsTop');else if(y>.1)b.classList.remove('fsTop');
 if(y>.965&&y<1.08)b.classList.add('fsBot');else if(y<.86)b.classList.remove('fsBot')});
 {const _mf7=A.mfull;A.mfull=function(){_mf7.apply(this,arguments);setTimeout(fsSync,30)}}
 /* pemisah tanggal WA: kalau waktu pesan mundur (mis. chapter diulang), geser pesan lama ke hari sebelumnya */
-function chatMono(L){if(!Array.isArray(L))return 0;let nxt=null,ch=0;for(let k=L.length-1;k>=0;k--){const m=L[k];if(!m||typeof m.at!=='number')continue;if(nxt!=null&&m.at>nxt){const d=Math.ceil((m.at-nxt+6e4)/864e5)*864e5;for(let j=0;j<=k;j++)if(L[j]&&typeof L[j].at==='number')L[j].at-=d;ch=1}nxt=L[k].at}return ch}
+function chatMono(L){if(!Array.isArray(L))return 0;let nxt=null,ch=0;for(let k=L.length-1;k>=0;k--){const m=L[k];if(!m||typeof m.at!=='number')continue;if(nxt!=null&&m.at>nxt&&m.at-nxt<6*36e5){m.at=nxt-1000;ch=1}else if(nxt!=null&&m.at>nxt){const d=Math.ceil((m.at-nxt+6e4)/864e5)*864e5;for(let j=0;j<=k;j++)if(L[j]&&typeof L[j].at==='number')L[j].at-=d;ch=1}nxt=L[k].at}return ch}
 {const _rm7=renderMsgs;renderMsgs=function(){try{if(V.chat&&chatMono(S.chats[V.chat]))save()}catch(e){}return _rm7.apply(this,arguments)}}
 /* avatar figuran jangan pinjam foto tokoh utama */
 try{if(SPKM.MC)SPKM.MC=['🎙️',SPKM.MC[1]];if(SPKM['Anggota Tim'])SPKM['Anggota Tim']=['🎼',SPKM['Anggota Tim'][1]];Object.keys(SPKM).forEach(n=>{const e=SPKM[n][0],u=PFPM[e];if(u&&!(PFPU[n.toLowerCase()]===u||(n==='Nathaniel'&&u===PFPU.nathaiel)))SPKM[n]=['🙂',SPKM[n][1]]})}catch(e){}
@@ -9792,7 +9792,7 @@ if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,argume
 return _k12.apply(this,arguments)}}
 {const _en12=A.enter;A.enter=function(){const r=_en12.apply(this,arguments);try{const w=$('#scr>.wall,#scr>.ipH2');if(w){w.classList.add('unlk');setTimeout(()=>w.classList.remove('unlk'),600)}}catch(e){}return r}}
 
-window.BUILD='1797588502';
+window.BUILD='1797589853';
 
 /* ===== cek update: kalau ada versi baru di server, tawarin refresh ===== */
 (function(){if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;let shown=false;
@@ -9981,7 +9981,10 @@ body[data-dev] .v5tip{top:156px}
 .v5lt .v5fl{position:absolute;left:0;right:0;top:0;height:60%;z-index:5;background:linear-gradient(180deg,#a97b4b,#8f6334);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .8s ease,z-index 0s .4s}
 .v5lt .v5env.v5o .v5fl{transform:rotateX(180deg);z-index:1}
 .v5lt .v5pap{position:absolute;left:14px;right:14px;top:14px;bottom:14px;z-index:3;background:#fbf7ec;border-radius:3px;color:#2a2a3a;padding:14px 16px;text-align:left;transition:transform 1s cubic-bezier(.3,1.2,.5,1) .5s,bottom 1s .5s;background-image:repeating-linear-gradient(#fbf7ec 0 25px,#e6dfcf 25px 26px);font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;overflow:hidden}
-.v5lt .v5env.v5o .v5pap{transform:translateY(-150px);bottom:-120px;z-index:6;box-shadow:0 10px 30px #0008}
+.v5lt .v5pap{opacity:0;visibility:hidden}
+.v5lt .v5env.v5o{height:auto;cursor:default;margin-top:0}.v5lt .v5env.v5o:before,.v5lt .v5env.v5o:after,.v5lt .v5env.v5o .v5fl{opacity:0;transition:opacity .5s}
+.v5lt .v5env.v5o .v5pap{opacity:1;visibility:visible;position:relative;left:0;right:0;top:0;bottom:auto;width:290px;box-sizing:border-box;max-height:58vh;overflow:auto;z-index:6;box-shadow:0 10px 30px #0008;transform:none;animation:v5papup .9s cubic-bezier(.3,1.2,.5,1) .3s both;transition:none}
+@keyframes v5papup{from{transform:translateY(80px);opacity:0}}
 .v5lt .v5pap h4{margin:0 0 6px;font-size:21px;font-weight:700;color:#1d2a52}
 .v5lt .v5nl div{font-size:13px;line-height:26px;opacity:0;transition:opacity .6s}.v5lt .v5nl div.v5on2{opacity:.85}
 .v5lt .v5ded{margin:10px 0 0;font-size:16px;color:#9c2f4f;min-height:22px;line-height:1.35}
@@ -10863,7 +10866,7 @@ Sean membaca pesan itu, lalu mengetik balasan singkat.
 Darren memperhatikan.
 @Darren: harus pergi?
 @Sean: sebentar lagi
-@Darren: oh, okay
+@Darren: oh, ok​ay
 Sean meletakkan ponselnya.
 @Sean: aku bisa antar kamu dulu
 Darren menggeleng.
@@ -10944,7 +10947,7 @@ lalu suara seseorang memanggil Sean dari kejauhan.
 @Anggota Tim: Sean, bentar!
 Sean menjawab singkat sebelum kembali berbicara kepada Darren.
 @Sean: aku harus masuk lagi
-@Anggota Tim: oh, okay
+@Anggota Tim: oh, ok​ay
 @Sean: nanti aku kabarin
 @Anggota Tim: iya`),["fx","vhang",{}],...PX(`Darren meletakkan ponsel di sampingnya.
 dia kembali melihat kalender. Ada jadwal kuliah, tugas, kemungkinan pengumuman internship, dan tanggal keberangkatan Sean.
@@ -10966,7 +10969,7 @@ Hans menutup bukunya.
 @Hans: ya udah, tunggu aja. lu udah ngerjain bagian lu
 Darren mengangguk.
 dia meneruskan membaca email itu, lalu menyimpan tanggal pengumumannya ke kalender.`)];
-defChat("ch46e","sean",[["Darren", "hasil internship diumumin awal minggu depan"], ["Sean", "that’s soon"], ["Darren", "i know"], ["Sean", "nervous?"], ["Darren", "obviously"], ["Sean", "you’ll be fine"], ["Darren", "lu selalu bilang gitu"], ["Sean", "because i mean it"], ["~", "Darren tersenyum."], ["~", "dia ingin mengirim pesan lain, tetapi sebelum sempat mengetik, Sean mengirimkan foto."], ["Sean", "📷 Foto", "ph", {"g0": "#c9a37a", "g1": "#efe3d1", "e": "🧳", "c": "packing has officially started"}], ["Sean", "packing has officially started"], ["Darren", "FINALLY"], ["Darren", "proud of you"], ["Sean", "thank you"], ["Darren", "want me to help?"], ["~", "Sean tidak langsung membalas. Beberapa saat kemudian, muncul pesan baru."], ["Sean", "would be nice"], ["~", "Darren melihat kalendernya. Besok dia punya jadwal yang cukup padat, tetapi Minggu sore masih kosong."], ["Darren", "sunday?"], ["Sean", "sunday works"], ["Darren", "okay. i’ll come over"], ["Sean", "see you"]],()=>{narIn("sean",["Darren meletakkan ponselnya dan kembali mengerjakan tugas.", "setidaknya mereka sudah punya rencana untuk bertemu."],()=>setTimeout(()=>queue("c46j"),1200))});
+defChat("ch46e","sean",[["Darren", "hasil internship diumumin awal minggu depan"], ["Sean", "that’s soon"], ["Darren", "i know"], ["Sean", "nervous?"], ["Darren", "obviously"], ["Sean", "you’ll be fine"], ["Darren", "lu selalu bilang gitu"], ["Sean", "because i mean it"], ["~", "Darren tersenyum."], ["~", "dia ingin mengirim pesan lain, tetapi sebelum sempat mengetik, Sean mengirimkan foto."], ["Sean", "📷 Foto", "ph", {"g0": "#c9a37a", "g1": "#efe3d1", "e": "🧳", "c": "packing has officially started"}], ["Darren", "FINALLY"], ["Darren", "proud of you"], ["Sean", "thank you"], ["Darren", "want me to help?"], ["~", "Sean tidak langsung membalas. Beberapa saat kemudian, muncul pesan baru."], ["Sean", "would be nice"], ["~", "Darren melihat kalendernya. Besok dia punya jadwal yang cukup padat, tetapi Minggu sore masih kosong."], ["Darren", "sunday?"], ["Sean", "sunday works"], ["Darren", "okay. i’ll come over"], ["Sean", "see you"]],()=>{narIn("sean",["Darren meletakkan ponselnya dan kembali mengerjakan tugas.", "setidaknya mereka sudah punya rencana untuk bertemu."],()=>setTimeout(()=>queue("c46j"),1200))});
 const C46J=[['bg','',"\ud83e\uddf3","Apartemen Sean \u00b7 Minggu, 16.10","","slr"],...PX(`minggu sore.
 apartemen Sean terlihat jauh lebih berantakan daripada biasanya.
 sebuah koper besar terbuka di tengah kamar. Ada beberapa tumpukan pakaian, kabel, buku catatan musik, dan perlengkapan pribadi yang belum dimasukkan.
