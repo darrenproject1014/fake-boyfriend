@@ -9792,7 +9792,7 @@ if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,argume
 return _k12.apply(this,arguments)}}
 {const _en12=A.enter;A.enter=function(){const r=_en12.apply(this,arguments);try{const w=$('#scr>.wall,#scr>.ipH2');if(w){w.classList.add('unlk');setTimeout(()=>w.classList.remove('unlk'),600)}}catch(e){}return r}}
 
-window.BUILD='1797662147';
+window.BUILD='1797662312';
 
 /* ===== cek update: kalau ada versi baru di server, tawarin refresh ===== */
 (function(){if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;let shown=false;
@@ -10190,10 +10190,10 @@ function stageFx(o,cb,host){const ov=fxOv(host,'v5stg');const band=o.band||['�
 ov.innerHTML=`${_bg5(o.bg)?`<div class='v5sbg' style="background-image:url('${_bg5(o.bg)}')"></div>`:''}<div class='v5beam b1'></div><div class='v5beam b2'></div><div class='v5beam b3'></div><div class='v5spot'></div><div class='v5band'>${band.map((b,i)=>`<span class='${i===me?'v5me':''}'>${b}</span>`).join('')}</div><div class='v5stagef'></div><div class='v5crowd'>${'<i></i>'.repeat(16)}</div><div class='v5cap'></div><div class='fxrow' style='position:relative;z-index:3'></div>`;
 const cap=$('.v5cap',ov),L=o.L||[];let i=0,phase=0;
 try{GSONG={len:1.7,pat:'strum',mel:'harm'};if(_snd5())gProg(o.seq||['Em','C','G','D'],1.1,o.loops||4)}catch(e){}
-const say=t=>{cap.style.opacity=0;setTimeout(()=>{cap.textContent=t;cap.style.opacity=1},350)};
-const nx=()=>{if(i<L.length){say(L[i++]);ov._t=setTimeout(nx,o.ms||3300);return}look()};
+let lastS=0;const say=t=>{lastS=Date.now();cap.style.opacity=0;setTimeout(()=>{cap.textContent=t;cap.style.opacity=1},350)};
+const nx=()=>{if(i<L.length){const t=L[i++];say(t);ov._t=setTimeout(nx,Math.max(6000,t.length*85));return}look()};
 const look=()=>{phase=1;ov.classList.add('v5look');_hb(1);say(o.look||'setelah beberapa lagu, sean sempat melihat ke arah penonton.');setTimeout(()=>{ov.querySelector('.fxrow').innerHTML=`<button class='fxb' data-x='wave'>${esc(o.wbtn||'angkat tangan kecil 👋')}</button>`},1600)};
-ov.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x){if(!phase&&i<L.length){clearTimeout(ov._t);nx()}return}
+ov.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x){if(!phase&&i<L.length&&Date.now()-lastS>1800){clearTimeout(ov._t);nx()}return}
 if(x.dataset.x==='wave'){x.remove();ov.insertAdjacentHTML('beforeend',`<div class='v5wave'>👋</div>`);setTimeout(()=>{ov.insertAdjacentHTML('beforeend',`<div class='v5sm'>🙂</div>`);_hb(0);say(o.smile||'sean membalas dengan senyuman singkat, lalu kembali fokus.')},1300);setTimeout(()=>{say(o.end||'“got him.” — nathaniel, sambil menyenggol lengan darren.');ov.querySelector('.fxrow').innerHTML=_okB(o.btn||'lanjut')},4200);return}
 if(x.dataset.x==='ok'){try{gStop();GSONG=null}catch(e){}_hb(0);ov.remove();cb&&cb()}});setTimeout(nx,900);return ov}
 
