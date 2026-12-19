@@ -9792,7 +9792,7 @@ if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,argume
 return _k12.apply(this,arguments)}}
 {const _en12=A.enter;A.enter=function(){const r=_en12.apply(this,arguments);try{const w=$('#scr>.wall,#scr>.ipH2');if(w){w.classList.add('unlk');setTimeout(()=>w.classList.remove('unlk'),600)}}catch(e){}return r}}
 
-window.BUILD='1797660516';
+window.BUILD='1797660682';
 
 /* ===== cek update: kalau ada versi baru di server, tawarin refresh ===== */
 (function(){if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;let shown=false;
@@ -12147,7 +12147,7 @@ const T5=[['h2','just one more.'],['.l1','season 2 · selesai.'],['.l2','makasih
 let k=0;const typ=()=>{if(k>=T5.length){$('.eb',ov).classList.add('on');return}const [sel,t]=T5[k],el=$(sel,ov);let j=0;const s=()=>{if(j<=t.length){el.textContent=t.slice(0,j);j+=2;setTimeout(s,32)}else{k++;setTimeout(typ,600)}};s()};setTimeout(typ,900);
 ov.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;ov.style.transition='opacity 1.2s';ov.style.opacity=0;setTimeout(()=>{stop();ov.remove();draw();toast('🤍 season 2 selesai')},1200)})}
 /* teks penutup setelah semuanya selesai */
-{const _nx5b=window.nxHTML;window.nxHTML=function(){if(S.fin&&S.day>=52)return `<div class='nxb'>🤍 Season 2 selesai · makasih udah baca sampai special chapter</div>`;if(S.fin&&S.day===51)return `<div class='nxb' data-a='gosleep' style='cursor:pointer'>🎁 Special chapter · just one more — tidur untuk buka</div>`;return _nx5b?_nx5b.apply(this,arguments):''}}
+{const _nx5b=window.nxHTML;window.nxHTML=function(){if(S.fin&&S.day>=52)return `<div class='nxb' data-a='fbwrap' style='cursor:pointer'>🎁 Season 2 selesai · buka Fake Boyfie-Wrap</div>`;if(S.fin&&S.day===51)return `<div class='nxb' data-a='gosleep' style='cursor:pointer'>🎁 Special chapter · just one more — tidur untuk buka</div>`;return _nx5b?_nx5b.apply(this,arguments):''}}
 /* stiker sean: kalau nanti ada gambar, isi window.STK5 = 'data:image/...' */
 {const _rm5=renderMsgs;renderMsgs=function(){const r=_rm5.apply(this,arguments);try{if(window.STK5)document.querySelectorAll('.v5stk:not(.has)').forEach(e=>{e.classList.add('has');e.innerHTML=`<img src="${window.STK5}">`})}catch(e){}return r}}
 
@@ -12306,5 +12306,6 @@ function go(){clearTimeout(t);i++;if(i>=SL.length){ov.style.transition='.5s';ov.
 ov.onclick=go;go()};
 const _sp=spEnd;spEnd=function(){fbWrap(()=>_sp())};
 })();
+A.fbwrap=function(){fbWrap()};
 ens();applySet();
 </script></body></html>
