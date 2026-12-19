@@ -9792,7 +9792,7 @@ if(v!=='d'&&V.pin.length===3&&(V.pin+v)!=='1010'){const r=_k12.apply(this,argume
 return _k12.apply(this,arguments)}}
 {const _en12=A.enter;A.enter=function(){const r=_en12.apply(this,arguments);try{const w=$('#scr>.wall,#scr>.ipH2');if(w){w.classList.add('unlk');setTimeout(()=>w.classList.remove('unlk'),600)}}catch(e){}return r}}
 
-window.BUILD='1797660682';
+window.BUILD='1797660909';
 
 /* ===== cek update: kalau ada versi baru di server, tawarin refresh ===== */
 (function(){if(!/^https?:/.test(location.protocol)||/claude/.test(location.host))return;let shown=false;
@@ -12290,19 +12290,24 @@ const base=FBFEED.filter(p=>!p.f21),add=[];for(let d=Math.max(2,S.day-4);d<=S.da
 const css=document.createElement('style');css.textContent=`.fbwrap{position:fixed!important;top:0!important;left:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;transform:none!important;z-index:99999;color:#fff;font-family:-apple-system,system-ui,sans-serif;overflow:hidden;cursor:pointer}.fbwrap .fwsl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:34px;opacity:0;transform:scale(.96);transition:.6s}.fbwrap .fwsl.fwon{opacity:1;transform:none}.fbwrap .fwbar{position:absolute;top:14px;left:12px;right:12px;display:flex;gap:4px;z-index:2}.fbwrap .fwbar i{flex:1;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}.fbwrap .fwbar i b{display:block;height:100%;width:0;background:#fff}.fbwrap .fwbar i.fwdn b{width:100%}.fbwrap .fwbar i.fwcur b{animation:fbwb 5s linear forwards}@keyframes fbwb{to{width:100%}}.fbwrap h1{font-size:44px;line-height:1;margin:0 0 14px;font-weight:900;letter-spacing:-1.5px}.fbwrap h2{font-size:15px;font-weight:700;opacity:.85;margin:0 0 10px;text-transform:uppercase;letter-spacing:2px}.fbwrap p{font-size:18px;line-height:1.4;margin:6px 0;opacity:.95}.fbwrap .fwbig{font-size:96px;font-weight:900;line-height:.9;letter-spacing:-4px}.fbwrap .fwbl{position:absolute;border-radius:50%;filter:blur(40px);opacity:.7;animation:fbwf 6s ease-in-out infinite alternate}@keyframes fbwf{to{transform:translate(30px,-40px) scale(1.2)}}.fbwrap .fwx{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:13px;opacity:.7}.fbwrap .fwrk{display:flex;gap:14px;align-items:center;font-size:20px;font-weight:700;margin:8px 0}.fbwrap .fwrk em{font-style:normal;font-size:28px;width:30px;opacity:.6}`;document.head.appendChild(css);
 const BG=['#1db954,#0b3d1f','#e91e63,#4a0d2e','#ff9800,#5a2a00','#7c4dff,#1a0b4d','#00bcd4,#003b45','#f44336,#3d0b0b','#cddc39,#2f3500'];
 function stats(){const ph=(window.PH||[]).filter(p=>p.u<=52).length,sq=Object.keys(S.sq||{}).length,ig=(S.ig||[]).filter(p=>p.u==='darren'||p.me).length,nt=(S.notes||[]).length;return{ph,sq,ig,nt}}
-window.fbWrap=function(done){const P=document.body;const st=stats();
+function fwMusic(){try{const C=new (window.AudioContext||window.webkitAudioContext)(),M=C.createGain();M.gain.value=0;M.connect(C.destination);M.gain.linearRampToValueAtTime(.16,C.currentTime+2);
+const P=[[48,52,55,59],[52,55,59,62],[45,48,52,55],[41,45,48,52]],f=n=>440*Math.pow(2,(n-69)/12);let k=0,stop=0;
+function bar(){if(stop)return;const t=C.currentTime,ch=P[k%4];ch.forEach((n,i)=>{const o=C.createOscillator(),g=C.createGain();o.type=i?'sine':'triangle';o.frequency.value=f(n+12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.4);g.gain.linearRampToValueAtTime(0,t+2.3);o.connect(g);g.connect(M);o.start(t);o.stop(t+2.4)});
+[0,.6,1.2,1.8].forEach((d,j)=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=f(ch[(j*2+k)%4]+24);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.55);o.connect(g);g.connect(M);o.start(t+d);o.stop(t+d+.6)});k++;setTimeout(bar,2400)}bar();
+return()=>{stop=1;M.gain.linearRampToValueAtTime(0,C.currentTime+.8);setTimeout(()=>C.close(),1000)}}catch(e){return()=>{}}}
+window.fbWrap=function(done){const mstop=fwMusic();const P=document.body;const st=stats();
 const SL=[
 ['<h2>Fake Boyfie-Wrap 2026</h2><h1>Tahun kamu<br>sebagai Darren.</h1><p>Siap liat rekapnya?</p>'],
 ['<h2>Kamu udah nemenin Darren</h2><div class="fwbig">52</div><p>chapter. Dari "pacar pura-pura" sampai "jarak cuma angka."</p>'],
 ['<h2>Lagu paling sering diputar</h2><h1>somewhere,<br>somehow</h1><p>Diputar pas VC jam 2 pagi. Berkali-kali. Kita nggak nge-judge.</p>'],
-['<h2>Top 5 orang di hidup Darren</h2><div class="fwrk"><em>1</em>Sean 🤍</div><div class="fwrk"><em>2</em>Javier</div><div class="fwrk"><em>3</em>Mamah</div><div class="fwrk"><em>4</em>Hans</div><div class="fwrk"><em>5</em>Pasal 🐈</div>'],
+['<h2>Top 6 orang di hidup Darren</h2><div class="fwrk"><em>1</em>Sean 🤍</div><div class="fwrk"><em>2</em>Javier</div><div class="fwrk"><em>3</em>Mamah</div><div class="fwrk"><em>4</em>Yasser</div><div class="fwrk"><em>5</em>Hans</div><div class="fwrk"><em>6</em>Pasal 🐈</div>'],
 ['<h2>Kenangan yang kamu simpan</h2><div class="fwbig">'+st.ph+'</div><p>foto di galeri. Termasuk yang muka bengong pas VC kepotong.</p>'],
 ['<h2>Side quest selesai</h2><div class="fwbig">'+st.sq+'</div><p>Basket, egg tart, mabar, kucing… hidup Darren nggak cuma soal Sean. Tapi kebanyakan iya.</p>'],
 ['<h2>Genre hubungan kamu</h2><h1>Slow burn<br>→ LDR<br>→ pulang.</h1><p>Top 0.1% pendengar "kamu udah makan?"</p>'],
 ['<h2>Sampai jumpa di Season 3?</h2><h1>Makasih udah<br>jadi Darren. 🤍</h1><p>— Fake Boyfriend</p>']];
 const ov=document.createElement('div');ov.className='fbwrap';ov.innerHTML='<div class="fwbar">'+SL.map(()=>'<i><b></b></i>').join('')+'</div>'+SL.map((s,i)=>{const c=BG[i%BG.length].split(',');return `<div class="fwsl" style="background:linear-gradient(160deg,${c[0]},${c[1]})"><span class="fwbl" style="width:220px;height:220px;background:${c[0]};top:-40px;right:-60px"></span><span class="fwbl" style="width:180px;height:180px;background:#fff3;bottom:60px;left:-50px;animation-delay:-3s"></span><div style="position:relative">${s[0]}</div></div>`}).join('')+'<div class="fwx">ketuk untuk lanjut</div>';
 P.appendChild(ov);const sls=ov.querySelectorAll('.fwsl'),bs=ov.querySelectorAll('.fwbar i');let i=-1,t;
-function go(){clearTimeout(t);i++;if(i>=SL.length){ov.style.transition='.5s';ov.style.opacity=0;setTimeout(()=>{ov.remove();done&&done()},500);return}sls.forEach((s,j)=>s.classList.toggle('fwon',j===i));bs.forEach((b,j)=>{b.className=j<i?'fwdn':j===i?'fwcur':''});t=setTimeout(go,5000)}
+function go(){clearTimeout(t);i++;if(i>=SL.length){ov.style.transition='.5s';ov.style.opacity=0;mstop();setTimeout(()=>{ov.remove();done&&done()},500);return}sls.forEach((s,j)=>s.classList.toggle('fwon',j===i));bs.forEach((b,j)=>{b.className=j<i?'fwdn':j===i?'fwcur':''});t=setTimeout(go,5000)}
 ov.onclick=go;go()};
 const _sp=spEnd;spEnd=function(){fbWrap(()=>_sp())};
 })();
