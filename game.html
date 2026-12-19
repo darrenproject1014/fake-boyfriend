@@ -12312,5 +12312,7 @@ ov.onclick=go;go()};
 const _sp=spEnd;spEnd=function(){fbWrap(()=>_sp())};
 })();
 A.fbwrap=function(){fbWrap()};
+/* FIX: S.fin sisa akhir Bab 4 (ch43) kebawa ke Bab 5, jadi di chapter 51 banner special chapter muncul duluan dan ch51 nggak bisa dimulai (ch52 juga). Reset kalau tugas hari itu belum beres. */
+{const finFix=()=>{try{if(S.day>=44&&S.fin&&!tasksDone()){S.fin=0;const p='c'+S.day,q='ch'+S.day,st=k=>k&&(k===p||k.startsWith(p))&&/^c\d+[a-z]$/.test(k);if(!S.nx&&!S.dest&&!S.choice&&!S.nxp&&!(typeof SCN!=='undefined'&&SCN)&&CHSTART[S.day]&&!Object.keys(S.sd||{}).some(st)&&!Object.keys(S.cdone||{}).some(k=>k.startsWith(q)))S.nx=CHSTART[S.day];save()}}catch(e){}};const _drFin=draw;draw=function(...a){finFix();return _drFin.apply(this,a)};finFix()}
 ens();applySet();
 </script></body></html>
